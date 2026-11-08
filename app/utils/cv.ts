@@ -76,26 +76,17 @@ export const cvData: CVData = {
             ]
         },
         {
-            company: 'Mitchashvim',
-            role: 'Volunteer, alongside studies',
-            dates: '2020 – 2021',
-            bullets: ['Coordinated the acquisition and distribution of computers.'],
-            earlier: true
-        },
-        {
             company: 'IDF – Armored Corps',
-            role: 'Faculty Instructor, Command-and-Control Systems',
+            role: 'Faculty Instructor, Command-and-Control Systems (with Elbit Systems)',
             dates: '2016 – 2017',
-            bullets: [
-                'Brought a new command-and-control system into use across the Armored Corps and trained soldiers on it, testing each update with Elbit Systems developers before release and turning the changes into training material.'
-            ],
+            bullets: [],
             earlier: true
         },
         {
             company: 'IDF – Armored Corps',
             role: 'Tank Commander',
             dates: '2014 – 2016',
-            bullets: ['Commanded a tank crew in operational combat units.'],
+            bullets: [],
             earlier: true
         }
     ],
