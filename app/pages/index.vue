@@ -141,7 +141,7 @@ useHead({
 const vivago = featured.find(f => f.slug === 'vivago')!
 const coldRoom = featured.find(f => f.slug === 'tsubermango')!.images![1]!
 const vixShots = featured.find(f => f.slug === 'tomax-vix')!.images!.slice(1)
-const demo =featured.find(f => f.slug === 'signmyname')!.video!
+const demo = featured.find(f => f.slug === 'signmyname')!.video!
 </script>
 
 <style scoped>

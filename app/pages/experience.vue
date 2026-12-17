@@ -5,12 +5,12 @@
         <header class="page-header">
             <h1 class="page-title">Experience</h1>
             <p class="page-lead">
-                {{ cvData.experienceLead }} Full detail in the <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>.
+                I've worked on production systems since 2023, most of that time at Tomax. The <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a> has the same history on paper.
             </p>
         </header>
 
         <section class="timeline" aria-label="Work experience">
-            <article v-for="(job, i) in jobs" :key="i" class="job card">
+            <article v-for="(job, i) in jobs" :key="i" class="job">
                 <div class="job-top">
                     <div>
                         <h2 class="company">{{ job.company }}</h2>
@@ -34,7 +34,7 @@
 
         <section class="section" aria-labelledby="edu-h">
             <h2 id="edu-h" class="section-title"><span class="hash">#</span>Education</h2>
-            <article v-for="(ed, i) in cvData.education" :key="i" class="job card">
+            <article v-for="(ed, i) in cvData.education" :key="i" class="job">
                 <div class="job-top">
                     <div>
                         <h3 class="company">{{ ed.degree }}</h3>
@@ -56,7 +56,6 @@
                     <span><strong>{{ job.role }}</strong> — {{ job.company }}</span>
                 </li>
             </ul>
-            <p class="earlier-note">Full detail on the <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>.</p>
         </section>
     </div>
 </template>
@@ -79,16 +78,20 @@ const earlier = cvData.experience.filter(j => j.earlier)
     gap: var(--space-2xl);
 }
 
-.page-lead {
-    line-height: 1.7;
-    max-width: 680px;
-}
-
 .timeline,
 .section {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
+}
+
+.timeline {
+    gap: var(--space-xl);
+}
+
+.job {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-primary);
 }
 
 .job-top {
@@ -97,23 +100,21 @@ const earlier = cvData.experience.filter(j => j.earlier)
     align-items: flex-start;
     gap: var(--space-md);
     margin-bottom: var(--space-md);
-    flex-wrap: wrap;
 }
 
 .company {
-    font-size: 1.1rem;
+    font-size: 1.4rem;
 }
 
 .position {
     color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 1.1rem;
     margin-top: 2px;
 }
 
 .dates {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--text-muted);
     white-space: nowrap;
 }
@@ -125,7 +126,7 @@ const earlier = cvData.experience.filter(j => j.earlier)
 
 .group-title {
     font-family: var(--font-sans);
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--text-heading);
     margin-bottom: var(--space-sm);
@@ -139,7 +140,7 @@ const earlier = cvData.experience.filter(j => j.earlier)
 }
 
 .bullets li {
-    font-size: 0.88rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
     padding-left: 1.2rem;
     position: relative;
@@ -154,7 +155,7 @@ const earlier = cvData.experience.filter(j => j.earlier)
 }
 
 .edu-note {
-    font-size: 0.88rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
 }
 
@@ -167,9 +168,9 @@ const earlier = cvData.experience.filter(j => j.earlier)
 
 .earlier li {
     display: grid;
-    grid-template-columns: 8rem 1fr;
+    grid-template-columns: 9rem 1fr;
     gap: var(--space-md);
-    font-size: 0.88rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
 }
 
@@ -178,10 +179,6 @@ const earlier = cvData.experience.filter(j => j.earlier)
     font-weight: 500;
 }
 
-.earlier-note {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
 
 @media (max-width: 640px) {
     .job-top {

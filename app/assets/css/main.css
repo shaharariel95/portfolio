@@ -130,6 +130,11 @@ a:hover {
     text-decoration: underline;
 }
 
+main p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 ::selection {
     background-color: var(--accent-dim);
     color: var(--text-heading);
@@ -198,18 +203,18 @@ pre,
 }
 
 .page-title {
-    font-size: 1.75rem;
+    font-size: clamp(2rem, 5vw, 2.6rem);
     letter-spacing: -0.02em;
 }
 
 .page-lead {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    max-width: 600px;
+    color: var(--text-heading);
+    font-size: 1.2rem;
+    max-width: 64ch;
 }
 
 .section-title {
-    font-size: 1.05rem;
+    font-size: 1.4rem;
 }
 
 .section-title .hash {
@@ -239,7 +244,7 @@ pre,
 .tag {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.95rem;
     padding: 0.15rem 0.5rem;
     background: var(--tag-bg);
     color: var(--tag-text);

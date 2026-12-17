@@ -1,62 +1,78 @@
 <template>
-    <NuxtLink :to="`/projects/${study.slug}`" class="featured-card card">
-        <div class="media" aria-hidden="true">
-            <img v-if="study.thumb" :src="study.thumb" alt="" loading="lazy" decoding="async" />
-            <div v-else class="flow-panel">
-                <span class="flow-cmd"><span class="prompt">$</span> {{ study.slug }} --flow</span>
-                <span v-for="(s, i) in study.flow" :key="s.title" class="flow-line">
-                    <span class="flow-n">{{ i + 1 }}</span> {{ s.title.toLowerCase() }}
-                </span>
+    <article class="project">
+        <div class="media">
+            <img v-if="study.thumb" :src="study.thumb" alt="" loading="lazy" decoding="async">
+            <div v-else-if="phones.length" class="phones">
+                <img v-for="p in phones" :key="p.src" :src="p.src" :width="p.width" :height="p.height" alt=""
+                    loading="lazy" decoding="async">
             </div>
+            <ol v-else class="flow-panel" aria-hidden="true">
+                <li v-for="s in study.flow" :key="s.title">{{ s.title }}</li>
+            </ol>
         </div>
-        <div class="featured-top">
-            <span class="featured-badge">{{ study.badge }}</span>
-            <span class="featured-arrow" aria-hidden="true">→</span>
+        <div>
+            <h2 class="project-name">
+                <NuxtLink :to="`/projects/${study.slug}`">{{ study.name }}</NuxtLink>
+            </h2>
+            <p class="project-badge">{{ study.badge }}</p>
+            <p class="project-tagline">{{ study.tagline }}</p>
+            <p class="project-stack">{{ study.stack.slice(0, 4).join(', ') }}</p>
         </div>
-        <h3 class="featured-name">{{ study.name }}</h3>
-        <p class="featured-tagline">{{ study.tagline }}</p>
-        <div class="tags">
-            <span v-for="t in study.stack.slice(0, 4)" :key="t" class="tag">{{ t }}</span>
-        </div>
-    </NuxtLink>
+    </article>
 </template>
 
 <script setup lang="ts">
 import type { CaseStudy } from '~/utils/featured'
 
-defineProps<{ study: CaseStudy }>()
+const props = defineProps<{ study: CaseStudy }>()
+
+const phones = (props.study.images ?? []).filter(i => i.height > i.width)
 </script>
 
 <style scoped>
-.featured-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    text-decoration: none;
-    color: inherit;
-    overflow: hidden;
+.project {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: var(--space-xl);
+    align-items: center;
 }
 
-/* Picture area: same height on every card so the grid stays even */
 .media {
-    margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-xs);
-    aspect-ratio: 16 / 7;
-    border-bottom: 1px solid var(--border-primary);
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
     background: var(--bg-secondary);
     overflow: hidden;
+    transition: border-color var(--transition-fast);
 }
 
-.media img {
+.project:hover .media {
+    border-color: var(--accent);
+}
+
+.media > img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    display: block;
-    transition: transform var(--transition-slow);
 }
 
-.featured-card:hover .media img {
-    transform: scale(1.03);
+.phones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    gap: var(--space-md);
+    height: 100%;
+    padding-inline: var(--space-md);
+}
+
+.phones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
 }
 
 .flow-panel {
@@ -64,67 +80,53 @@ defineProps<{ study: CaseStudy }>()
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0.15rem;
-    padding: var(--space-md) var(--space-lg);
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-md) var(--space-md) 3.5rem;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+}
+
+.flow-panel li::marker {
+    color: var(--accent);
+}
+
+.project-name {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.project-name a {
+    color: var(--text-heading);
+}
+
+/* The whole row is the link's click area */
+.project-name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.project:hover .project-name a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.project-badge,
+.project-stack {
+    font-size: 1rem;
     color: var(--text-secondary);
-    background:
-        radial-gradient(120% 90% at 100% 0%, var(--accent-glow), transparent 60%),
-        var(--bg-secondary);
 }
 
-.flow-cmd {
-    color: var(--terminal-command);
-    margin-bottom: 0.25rem;
-}
-
-.flow-cmd .prompt {
-    color: var(--terminal-prompt);
-    font-weight: 700;
-}
-
-.flow-n {
-    color: var(--accent);
-    display: inline-block;
-    width: 1.2em;
-}
-
-.featured-card:hover {
-    text-decoration: none;
-}
-
-.featured-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.featured-badge {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-}
-
-.featured-arrow {
-    color: var(--text-muted);
-    transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.featured-card:hover .featured-arrow {
-    color: var(--accent);
-    transform: translateX(3px);
-}
-
-.featured-name {
-    font-size: 1.1rem;
-}
-
-.featured-tagline {
-    font-size: 0.86rem;
-    color: var(--text-secondary);
+.project-tagline {
+    margin-block: var(--space-sm);
     line-height: 1.55;
-    flex: 1;
+}
+
+@media (max-width: 700px) {
+    .project {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
 }
 </style>

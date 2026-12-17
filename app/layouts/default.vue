@@ -4,7 +4,7 @@
         <SiteHeader />
         <main id="main" class="site-main" tabindex="-1">
             <div class="container">
-                <NuxtPage />
+                <slot />
             </div>
         </main>
         <SiteFooter />

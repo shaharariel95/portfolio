@@ -9,7 +9,6 @@ export const cvData: CVData = {
     name: 'Shahar Ariel',
     role: 'Full Stack & Mobile Developer',
     updated: 'December 2026',
-    experienceLead: '3+ years building production web, mobile and AI products.',
     summary:
         'Full Stack Developer with 3+ years of production experience building web and mobile applications, AI-powered products and large-scale assessment platforms. At Tomax, took an AI-powered oral-defense product from proof of concept to commercial launch as its sole developer, and serve as the company\'s sole mobile developer. Experienced in Vue.js, PHP, React Native, AWS and production LLM integrations.',
     location: 'Israel',

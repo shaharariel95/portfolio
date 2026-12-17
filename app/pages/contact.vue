@@ -4,57 +4,30 @@
 
         <header class="page-header">
             <h1 class="page-title">Contact</h1>
-            <p class="page-lead">The fastest way to reach me is email. My CV is here too.</p>
+            <p class="page-lead">Email is the fastest way to reach me. Hebrew or English, both are fine.</p>
         </header>
 
-        <div class="contact-grid">
-            <a :href="`mailto:${cvData.contact.email}`" class="contact-item card">
-                <span class="contact-icon">✉</span>
-                <div>
-                    <h3 class="contact-label">Email</h3>
-                    <span class="contact-value">{{ cvData.contact.email }}</span>
-                </div>
-            </a>
+        <p>
+            <a :href="`mailto:${cvData.contact.email}`" class="email">{{ cvData.contact.email }}</a>
+        </p>
 
-            <a :href="`https://github.com/${cvData.contact.github}`" target="_blank" rel="noopener"
-                class="contact-item card">
-                <span class="contact-icon">⌥</span>
-                <div>
-                    <h3 class="contact-label">GitHub</h3>
-                    <span class="contact-value">{{ cvData.contact.github }}</span>
-                </div>
-            </a>
+        <ul class="elsewhere">
+            <li>
+                <a :href="`https://linkedin.com/in/${cvData.contact.linkedin}`" target="_blank"
+                    rel="noopener">LinkedIn</a>
+                <span>if you'd rather message me there</span>
+            </li>
+            <li>
+                <a :href="`https://github.com/${cvData.contact.github}`" target="_blank" rel="noopener">GitHub</a>
+                <span>for the code I can show in public</span>
+            </li>
+            <li>
+                <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+                <span>to read or pass on</span>
+            </li>
+        </ul>
 
-            <a :href="`https://linkedin.com/in/${cvData.contact.linkedin}`" target="_blank" rel="noopener"
-                class="contact-item card">
-                <span class="contact-icon">⊞</span>
-                <div>
-                    <h3 class="contact-label">LinkedIn</h3>
-                    <span class="contact-value">{{ cvData.contact.linkedin }}</span>
-                </div>
-            </a>
-
-            <a href="/cv.pdf" target="_blank" rel="noopener" class="contact-item card">
-                <span class="contact-icon">↓</span>
-                <div>
-                    <h3 class="contact-label">CV</h3>
-                    <span class="contact-value">cv.pdf</span>
-                </div>
-            </a>
-
-            <a :href="cvData.contact.website" target="_blank" rel="noopener" class="contact-item card">
-                <span class="contact-icon">◎</span>
-                <div>
-                    <h3 class="contact-label">Website</h3>
-                    <span class="contact-value">{{ websiteHostname }}</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="location-note">
-            <span class="prompt">$</span>
-            <span class="note-text">echo "Based in {{ cvData.location }} · {{ cvData.languages }}"</span>
-        </div>
+        <p class="location">I'm based in {{ cvData.location }}.</p>
     </div>
 </template>
 
@@ -64,90 +37,50 @@ import { cvData } from '~/utils/cv'
 useHead({
     title: `Contact — ${cvData.name}`
 })
-
-const websiteHostname = computed(() => {
-    try {
-        return new URL(cvData.contact.website).hostname
-    } catch {
-        return cvData.contact.website
-    }
-})
 </script>
 
 <style scoped>
 .contact-page {
     display: flex;
     flex-direction: column;
+    gap: var(--space-xl);
 }
 
-.page-header {
-    margin-bottom: var(--space-xl);
-}
-
-.prompt {
-    color: var(--terminal-prompt);
+.email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: clamp(1.1rem, 4.6vw, 1.75rem);
     font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    overflow-wrap: anywhere;
 }
 
-.command {
-    color: var(--terminal-command);
+.elsewhere {
+    list-style: none;
 }
 
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-md);
-    margin-bottom: var(--space-xl);
+.elsewhere li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-md);
 }
 
-.contact-item {
+.elsewhere a {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    text-decoration: none;
-    color: inherit;
+    min-width: 6.5rem;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.contact-item:hover {
-    text-decoration: none;
-}
-
-.contact-icon {
-    font-size: 1.4rem;
-    color: var(--accent);
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent-glow);
-    border-radius: var(--radius-md);
-    flex-shrink: 0;
-}
-
-.contact-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 2px;
-}
-
-.contact-value {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+.elsewhere span,
+.location {
     color: var(--text-secondary);
-}
-
-.location-note {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    display: flex;
-    gap: var(--space-sm);
-}
-
-@media (max-width: 640px) {
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

@@ -2,10 +2,10 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb-list">
             <li>
-                <NuxtLink to="/" class="breadcrumb-segment">~</NuxtLink>
+                <NuxtLink to="/" class="breadcrumb-segment home" aria-label="Home">~</NuxtLink>
             </li>
             <li v-for="segment in segments" :key="segment.path">
-                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
                 <NuxtLink v-if="segment.to" :to="segment.to" class="breadcrumb-segment">
                     {{ segment.label }}
                 </NuxtLink>
@@ -36,13 +36,26 @@ const segments = computed(() => {
     align-items: center;
     list-style: none;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    margin-bottom: var(--space-lg);
+    font-size: 1rem;
+    margin-bottom: calc(-1 * var(--space-md));
+}
+
+.breadcrumb-list li {
+    display: flex;
+    align-items: center;
 }
 
 .breadcrumb-segment {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--terminal-path);
     text-decoration: none;
+}
+
+.breadcrumb-segment.home {
+    margin-inline: calc(-1 * var(--space-sm));
+    padding-inline: var(--space-sm);
 }
 
 .breadcrumb-segment:hover {

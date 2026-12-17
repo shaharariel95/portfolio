@@ -6,7 +6,7 @@
             <p class="study-company">{{ study.badge }}</p>
             <h1 class="study-name">{{ study.name }}</h1>
             <p class="study-tagline">{{ study.tagline }}</p>
-            <p class="study-role"><span class="label">role:</span> {{ study.role }}</p>
+            <p class="study-role"><span class="label">My role:</span> {{ study.role }}</p>
             <div v-if="study.links?.length" class="study-links">
                 <a v-for="l in study.links" :key="l.url" :href="l.url" target="_blank" rel="noopener"
                     class="study-link">{{ l.label }}</a>
@@ -14,8 +14,8 @@
         </header>
 
         <figure v-if="study.video" class="study-video">
-            <video ref="videoRef" :src="study.video.src" :poster="study.video.poster" muted loop playsinline
-                preload="metadata" controls :aria-label="study.video.caption" />
+            <video :src="study.video.src" :poster="study.video.poster" muted playsinline preload="metadata" controls
+                :aria-label="study.video.caption" />
             <figcaption>{{ study.video.caption }}</figcaption>
         </figure>
 
@@ -42,7 +42,7 @@
             <h2 id="flow-h" class="section-title"><span class="hash">#</span>{{ study.flowTitle }}</h2>
             <ol class="flow" :class="{ pipeline: study.flowStyle === 'steps' }">
                 <li v-for="(step, i) in study.flow" :key="i" class="flow-step card">
-                    <span class="flow-index">{{ String(i + 1).padStart(2, '0') }}</span>
+                    <span v-if="study.flowStyle === 'steps'" class="flow-index">{{ i + 1 }}</span>
                     <h3 class="flow-title">{{ step.title }}</h3>
                     <p class="flow-detail">{{ step.detail }}</p>
                 </li>
@@ -70,11 +70,11 @@
             </div>
         </section>
 
-        <p class="study-note">// {{ study.note }}</p>
+        <p class="study-note">{{ study.note }}</p>
 
         <nav class="study-nav" aria-label="More case studies">
-            <NuxtLink to="/projects" class="back-link"><span class="prompt">$</span> cd ..</NuxtLink>
-            <NuxtLink v-if="next" :to="`/projects/${next.slug}`" class="back-link">next: {{ next.name }} →</NuxtLink>
+            <NuxtLink to="/projects" class="back-link">All projects</NuxtLink>
+            <NuxtLink v-if="next" :to="`/projects/${next.slug}`" class="back-link">Next: {{ next.name }}</NuxtLink>
         </nav>
     </div>
 </template>
@@ -92,16 +92,6 @@ if (!study) {
     throw createError({ statusCode: 404, statusMessage: 'No such file or directory', fatal: true })
 }
 
-// Autoplay the demo (muted) unless the visitor prefers reduced motion — then it waits for Play
-const videoRef = ref<HTMLVideoElement | null>(null)
-onMounted(() => {
-    const v = videoRef.value
-    if (!v) return
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        v.play().catch(() => { /* autoplay blocked: controls are there */ })
-    }
-})
-
 useHead({
     title: `${study.name} — ${cvData.name}`,
     meta: [{ name: 'description', content: study.tagline }]
@@ -115,9 +105,11 @@ useHead({
     gap: var(--space-xl);
 }
 
-.prompt {
-    color: var(--terminal-prompt);
-    font-weight: 700;
+.study-link,
+.back-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .study-header {
@@ -128,24 +120,24 @@ useHead({
 
 .study-company {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
 .study-name {
-    font-size: 2rem;
+    font-size: clamp(2rem, 5vw, 2.6rem);
     letter-spacing: -0.02em;
 }
 
 .study-tagline {
     color: var(--text-primary);
-    font-size: 1.02rem;
+    font-size: 1.2rem;
     line-height: 1.7;
-    max-width: 640px;
+    max-width: 64ch;
 }
 
 .study-role {
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
 }
 
@@ -162,7 +154,7 @@ useHead({
 
 .study-link {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 1.05rem;
 }
 
 .study-gallery {
@@ -204,7 +196,7 @@ useHead({
 
 .shot figcaption,
 .shot-note {
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
@@ -227,7 +219,7 @@ useHead({
 }
 
 .study-video figcaption {
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
@@ -245,7 +237,7 @@ useHead({
 }
 
 .bullets li {
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
     padding-left: 1.2rem;
     position: relative;
@@ -277,16 +269,16 @@ useHead({
 
 .flow-index {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 1rem;
     color: var(--accent);
 }
 
 .flow-title {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
 }
 
 .flow-detail {
-    font-size: 0.84rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
     line-height: 1.55;
 }
@@ -313,7 +305,7 @@ useHead({
     display: flex;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
 }
 
@@ -327,7 +319,7 @@ useHead({
 
 .study-note {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
@@ -342,7 +334,7 @@ useHead({
 
 .back-link {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 1.05rem;
     color: var(--text-secondary);
 }
 

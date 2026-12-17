@@ -33,8 +33,6 @@ export interface CVData {
     role: string
     /** Shown in the footer; change it when the content changes */
     updated: string
-    /** One-line intro for the experience page */
-    experienceLead: string
     summary: string
     location: string
     languages: string
