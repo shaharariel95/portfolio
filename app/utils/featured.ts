@@ -185,7 +185,7 @@ export const featured: CaseStudy[] = [
         video: {
             src: '/media/signmyname-demo.mp4',
             poster: '/media/signmyname-poster.jpg',
-            caption: 'Learning the letter ש: the app shows the sign, reads the webcam, and confirms when it recognises it.'
+            caption: 'Learning the letter shin: the app shows the sign, reads the webcam, and confirms when it recognises it.'
         },
         flowTitle: 'How recognition works',
         flowStyle: 'steps',

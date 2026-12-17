@@ -10,7 +10,7 @@
                 <h1 class="page-title">This page didn't load</h1>
                 <p>Something broke on the site's side. Reloading may fix it.</p>
             </template>
-            <ul class="ways-out">
+            <ul class="ways-out" role="list">
                 <li><NuxtLink to="/">Home</NuxtLink></li>
                 <li><NuxtLink to="/projects">Projects</NuxtLink></li>
                 <li><NuxtLink to="/contact">Contact</NuxtLink></li>

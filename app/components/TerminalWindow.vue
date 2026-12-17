@@ -25,7 +25,7 @@
                     <!-- Visible mirror of the input so the block caret sits exactly at the cursor -->
                     <span class="input-mirror" aria-hidden="true">{{ beforeCaret }}<span class="caret"
                             :class="{ idle: !focused, typing }">{{ atCaret }}</span>{{ afterCaret }}</span>
-                    <input ref="inputRef" v-model="input" type="text" class="input-field" autocomplete="off"
+                    <input ref="inputRef" v-model="input" type="text" name="command" class="input-field" autocomplete="off"
                         autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"
                         aria-label="Terminal command" @keydown="onKeydown" @input="syncCaret" @keyup="syncCaret"
                         @click="syncCaret" @select="syncCaret" @focus="focused = true" @blur="focused = false" />
@@ -158,7 +158,7 @@ onBeforeUnmount(() => clearTimeout(typingTimer))
 
 .terminal-window:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent);
+    outline: 2px solid var(--accent);
 }
 
 /* Title bar */

@@ -55,7 +55,7 @@ import { cvData } from '~/utils/cv'
     min-height: 44px;
     min-width: 44px;
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--text-secondary);
     transition: color var(--transition-fast);
 }

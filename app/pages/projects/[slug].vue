@@ -32,15 +32,15 @@
         </div>
 
         <section v-if="study.problem?.length" class="study-section" aria-labelledby="problem-h">
-            <h2 id="problem-h" class="section-title"><span class="hash">#</span>{{ study.problemTitle ?? 'The problem' }}</h2>
-            <ul class="bullets">
+            <h2 id="problem-h" class="section-title"><span class="hash" aria-hidden="true">#</span>{{ study.problemTitle ?? 'The problem' }}</h2>
+            <ul class="bullets" role="list">
                 <li v-for="(p, i) in study.problem" :key="i">{{ p }}</li>
             </ul>
         </section>
 
         <section class="study-section" aria-labelledby="flow-h">
-            <h2 id="flow-h" class="section-title"><span class="hash">#</span>{{ study.flowTitle }}</h2>
-            <ol class="flow" :class="{ pipeline: study.flowStyle === 'steps' }">
+            <h2 id="flow-h" class="section-title"><span class="hash" aria-hidden="true">#</span>{{ study.flowTitle }}</h2>
+            <ol class="flow" role="list" :class="{ pipeline: study.flowStyle === 'steps' }">
                 <li v-for="(step, i) in study.flow" :key="i" class="flow-step card">
                     <span v-if="study.flowStyle === 'steps'" class="flow-index">{{ i + 1 }}</span>
                     <h3 class="flow-title">{{ step.title }}</h3>
@@ -50,21 +50,21 @@
         </section>
 
         <section class="study-section" aria-labelledby="built-h">
-            <h2 id="built-h" class="section-title"><span class="hash">#</span>What I built</h2>
-            <ul class="bullets">
+            <h2 id="built-h" class="section-title"><span class="hash" aria-hidden="true">#</span>What I built</h2>
+            <ul class="bullets" role="list">
                 <li v-for="(b, i) in study.built" :key="i">{{ b }}</li>
             </ul>
         </section>
 
         <section v-if="study.outcome?.length" class="study-section" aria-labelledby="outcome-h">
-            <h2 id="outcome-h" class="section-title"><span class="hash">#</span>Outcome</h2>
-            <ul class="bullets outcome">
+            <h2 id="outcome-h" class="section-title"><span class="hash" aria-hidden="true">#</span>Outcome</h2>
+            <ul class="bullets outcome" role="list">
                 <li v-for="(o, i) in study.outcome" :key="i">{{ o }}</li>
             </ul>
         </section>
 
         <section class="study-section" aria-labelledby="stack-h">
-            <h2 id="stack-h" class="section-title"><span class="hash">#</span>Stack</h2>
+            <h2 id="stack-h" class="section-title"><span class="hash" aria-hidden="true">#</span>Stack</h2>
             <div class="tags">
                 <span v-for="t in study.stack" :key="t" class="tag">{{ t }}</span>
             </div>
@@ -130,7 +130,7 @@ usePageSeo(`${study.name} — ${cvData.name}`, study.tagline)
     color: var(--text-primary);
     font-size: 1.2rem;
     line-height: 1.7;
-    max-width: 64ch;
+    max-width: 41.5em;
 }
 
 .study-role {

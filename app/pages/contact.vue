@@ -11,7 +11,7 @@
             <a :href="`mailto:${cvData.contact.email}`" class="email">{{ cvData.contact.email }}</a>
         </p>
 
-        <ul class="elsewhere">
+        <ul class="elsewhere" role="list">
             <li>
                 <a :href="`https://linkedin.com/in/${cvData.contact.linkedin}`" target="_blank"
                     rel="noopener">LinkedIn</a>

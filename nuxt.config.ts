@@ -13,6 +13,29 @@ export default defineNuxtConfig({
     }
   },
 
+  // Production only: the policy would block the dev server's live reload
+  $production: {
+    routeRules: {
+      '/**': {
+        headers: {
+          'Strict-Transport-Security': 'max-age=31536000',
+          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+          'Content-Security-Policy': [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            'font-src https://fonts.gstatic.com',
+            "img-src 'self' data:",
+            "connect-src 'self' https://cloudflareinsights.com",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'self'"
+          ].join('; ')
+        }
+      }
+    }
+  },
+
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {

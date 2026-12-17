@@ -10,11 +10,14 @@
             <p>
                 Right now that's three products. Two belong to Tomax, whose platform delivers
                 <a href="https://www.tomax.io/about" target="_blank" rel="noopener">500K+ exams a year for 150+
-                    institutions in 20+ countries</a>. The third runs a mango warehouse.
+                    institutions in 20+ countries</a>. The third runs a mango warehouse. Most days I work in Vue, PHP,
+                React Native, Node.js and AWS.
             </p>
             <div class="actions">
-                <a href="/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV</a>
+                <a href="/cv.pdf" download="Shahar Ariel - CV.pdf" class="btn btn-primary">Download CV</a>
                 <a :href="`mailto:${cvData.contact.email}`" class="btn">Email me</a>
+                <a :href="`https://linkedin.com/in/${cvData.contact.linkedin}`" target="_blank" rel="noopener"
+                    class="btn">LinkedIn</a>
             </div>
         </section>
 
@@ -25,7 +28,7 @@
                 A polished essay no longer tells a teacher who did the thinking, and an AI detector only gives them a
                 probability. So VivaGo goes to the student: a few questions about their own work, answered on video.
             </p>
-            <ol class="flow wide">
+            <ol class="flow wide" role="list">
                 <li v-for="step in vivago.flow" :key="step.title">
                     <h3>{{ step.title }}</h3>
                     <p>{{ step.detail }}</p>
@@ -110,7 +113,7 @@
             <p class="cmd" aria-hidden="true"><span class="prompt">$</span> cat skills.md</p>
             <h2 id="skills-h">What I work with</h2>
             <p>
-                Most days: Vue, PHP, React Native, Node.js, MySQL and AWS. I've also shipped with Electron, Angular,
+                Mostly Vue, PHP, React Native, Node.js, MySQL and AWS. I've also shipped with Electron, Angular,
                 MongoDB, Firestore, Google Cloud, Python and TensorFlow, and I've put LLMs and speech-to-text into
                 production.
             </p>
@@ -203,8 +206,9 @@ h2 {
     text-wrap: balance;
 }
 
+/* em, not ch: ch differs between the fallback and web font, so text re-wraps when the font loads */
 p {
-    max-width: 64ch;
+    max-width: 41.5em;
     line-height: 1.65;
 }
 
@@ -329,6 +333,10 @@ figure video {
     height: auto;
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-lg);
+}
+
+figure video {
+    aspect-ratio: 1502 / 976;
 }
 
 figcaption {

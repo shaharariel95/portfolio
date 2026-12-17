@@ -21,19 +21,19 @@
 
                 <div v-for="g in job.groups" :key="g.title" class="group">
                     <h3 class="group-title">{{ g.title }}</h3>
-                    <ul class="bullets">
+                    <ul class="bullets" role="list">
                         <li v-for="(b, j) in g.bullets" :key="j">{{ b }}</li>
                     </ul>
                 </div>
 
-                <ul v-if="job.bullets.length" class="bullets">
+                <ul v-if="job.bullets.length" class="bullets" role="list">
                     <li v-for="(b, j) in job.bullets" :key="j">{{ b }}</li>
                 </ul>
             </article>
         </section>
 
         <section class="section" aria-labelledby="edu-h">
-            <h2 id="edu-h" class="section-title"><span class="hash">#</span>Education</h2>
+            <h2 id="edu-h" class="section-title"><span class="hash" aria-hidden="true">#</span>Education</h2>
             <article v-for="(ed, i) in cvData.education" :key="i" class="job">
                 <div class="job-top">
                     <div>
@@ -49,8 +49,8 @@
         </section>
 
         <section class="section" aria-labelledby="earlier-h">
-            <h2 id="earlier-h" class="section-title"><span class="hash">#</span>Military service</h2>
-            <ul class="earlier">
+            <h2 id="earlier-h" class="section-title"><span class="hash" aria-hidden="true">#</span>Military service</h2>
+            <ul class="earlier" role="list">
                 <li v-for="(job, i) in earlier" :key="i">
                     <span class="dates">{{ job.dates }}</span>
                     <span><strong>{{ job.role }}</strong> — {{ job.company }}</span>

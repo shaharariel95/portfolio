@@ -210,7 +210,7 @@ pre,
 .page-lead {
     color: var(--text-heading);
     font-size: 1.2rem;
-    max-width: 64ch;
+    max-width: 41.5em;
 }
 
 .section-title {
