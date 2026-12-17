@@ -31,12 +31,8 @@ export interface SkillGroup {
 export interface CVData {
     name: string
     role: string
-    degree: string
-    employer: string
-    years: string
-    tagline: string
-    /** One line under the tagline: the pattern across the featured work */
-    pattern: string
+    /** Shown in the footer; change it when the content changes */
+    updated: string
     /** One-line intro for the experience page */
     experienceLead: string
     summary: string

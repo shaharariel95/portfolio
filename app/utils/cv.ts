@@ -8,11 +8,7 @@ import type { CVData } from './types'
 export const cvData: CVData = {
     name: 'Shahar Ariel',
     role: 'Full Stack & Mobile Developer',
-    degree: 'B.Sc. in Software Engineering',
-    employer: 'Tomax',
-    years: '3+ years',
-    tagline: 'I take products from proof of concept to production — and keep them running.',
-    pattern: 'Three products in production right now, each built and run by me alone: two at Tomax, one of my own.',
+    updated: 'December 2026',
     experienceLead: '3+ years building production web, mobile and AI products.',
     summary:
         'Full Stack Developer with 3+ years of production experience building web and mobile applications, AI-powered products and large-scale assessment platforms. At Tomax, took an AI-powered oral-defense product from proof of concept to commercial launch as its sole developer, and serve as the company\'s sole mobile developer. Experienced in Vue.js, PHP, React Native, AWS and production LLM integrations.',

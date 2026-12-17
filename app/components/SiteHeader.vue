@@ -1,8 +1,8 @@
 <template>
     <header class="site-header">
         <nav class="container header-nav" aria-label="Main navigation">
-            <NuxtLink to="/" class="header-logo" aria-label="Home">
-                <span class="prompt-symbol">~</span>
+            <NuxtLink to="/" class="header-logo" aria-label="shahar, home">
+                <span class="prompt-symbol" aria-hidden="true">~</span>
                 <span class="header-name">shahar</span>
             </NuxtLink>
 
@@ -14,12 +14,12 @@
             <ul id="nav-links" class="nav-links" :class="{ open: mobileOpen }" role="list">
                 <li v-for="link in links" :key="link.to">
                     <NuxtLink :to="link.to" class="nav-link" @click="mobileOpen = false">
-                        <span class="nav-slash">/</span>{{ link.label }}
+                        {{ link.label }}
                     </NuxtLink>
                 </li>
                 <li>
                     <a href="/cv.pdf" target="_blank" rel="noopener" class="nav-link nav-cv"
-                        @click="mobileOpen = false">cv.pdf<span class="nav-cv-icon" aria-hidden="true">↓</span></a>
+                        @click="mobileOpen = false">CV (PDF)</a>
                 </li>
             </ul>
         </nav>
@@ -30,10 +30,10 @@
 const mobileOpen = ref(false)
 
 const links = [
-    { to: '/experience', label: 'experience' },
-    { to: '/projects', label: 'projects' },
-    { to: '/contact', label: 'contact' },
-    { to: '/terminal', label: 'terminal' }
+    { to: '/projects', label: 'Projects' },
+    { to: '/experience', label: 'Experience' },
+    { to: '/contact', label: 'Contact' },
+    { to: '/terminal', label: 'Terminal' }
 ]
 
 // Close on route change
@@ -71,6 +71,7 @@ watch(() => route.path, () => {
     display: flex;
     align-items: center;
     gap: 0.15em;
+    min-height: 44px;
     text-decoration: none;
 }
 
@@ -91,10 +92,13 @@ watch(() => route.path, () => {
 }
 
 .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    padding: 0.35rem 0.65rem;
+    padding: 0 0.65rem;
     border-radius: var(--radius-sm);
     transition: color var(--transition-fast), background var(--transition-fast);
     text-decoration: none;
@@ -121,24 +125,15 @@ watch(() => route.path, () => {
     background: var(--accent-glow);
 }
 
-.nav-cv-icon {
-    margin-left: 0.3em;
-}
-
-.nav-slash {
-    color: var(--text-muted);
-    margin-right: 1px;
-}
-
 /* Mobile toggle */
 .mobile-toggle {
     display: none;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0.5rem;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
     position: relative;
 }
 
@@ -152,10 +147,11 @@ watch(() => route.path, () => {
     border-radius: 1px;
     transition: transform var(--transition-base), opacity var(--transition-base);
     position: absolute;
-    left: 8px;
+    left: 0;
 }
 
 .toggle-bar {
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
 }
@@ -219,9 +215,8 @@ watch(() => route.path, () => {
     }
 
     .nav-link {
-        display: block;
-        padding: 0.6rem 0.75rem;
-        font-size: 0.95rem;
+        padding: 0 0.75rem;
+        font-size: 1rem;
     }
 }
 </style>

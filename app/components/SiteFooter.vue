@@ -2,7 +2,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <p class="footer-text">
-                <span class="footer-prompt">$</span> echo "Built with Nuxt &amp; deployed on Cloudflare Pages"
+                Last updated {{ cvData.updated }}
             </p>
             <div class="footer-links">
                 <a :href="`https://github.com/${cvData.contact.github}`" target="_blank" rel="noopener"
@@ -40,13 +40,8 @@ import { cvData } from '~/utils/cv'
 }
 
 .footer-text {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 1rem;
     color: var(--text-muted);
-}
-
-.footer-prompt {
-    color: var(--accent);
 }
 
 .footer-links {
@@ -55,8 +50,12 @@ import { cvData } from '~/utils/cv'
 }
 
 .footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
     transition: color var(--transition-fast);
 }

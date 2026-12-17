@@ -20,14 +20,15 @@
         </figure>
 
         <div v-if="study.images?.length" class="study-gallery">
-            <figure v-for="img in study.images" :key="img.src" class="shot">
+            <figure v-for="img in study.images" :key="img.src" class="shot"
+                :class="{ portrait: img.height > img.width }">
                 <a :href="img.src" target="_blank" rel="noopener" :aria-label="`Open full size: ${img.caption}`">
                     <img :src="img.src" :width="img.width" :height="img.height" :alt="img.alt" loading="lazy"
                         decoding="async" />
                 </a>
                 <figcaption>{{ img.caption }}</figcaption>
             </figure>
-            <p class="shot-note">Grower names in these screenshots are made up.</p>
+            <p v-if="study.imagesNote" class="shot-note">{{ study.imagesNote }}</p>
         </div>
 
         <section v-if="study.problem?.length" class="study-section" aria-labelledby="problem-h">
@@ -166,14 +167,25 @@ useHead({
 
 .study-gallery {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: var(--space-lg);
 }
 
 .shot {
     display: flex;
     flex-direction: column;
+    flex: 1 1 100%;
     gap: var(--space-sm);
+}
+
+/* Phone screenshots sit side by side */
+.shot.portrait {
+    flex: 1 1 180px;
+    max-width: 260px;
+}
+
+.shot-note {
+    flex-basis: 100%;
 }
 
 .shot img {

@@ -49,6 +49,7 @@ const COMMANDS: Record<string, (args?: string[]) => string[]> = {
         '',
         '  ls           — list directory contents',
         '  cat [file]   — display file contents',
+        '  open [name]  — go to a project page, e.g. open vivago',
         '  whoami       — display user profile',
         '  skills       — list technical skills',
         '  experience   — show work history',
@@ -164,10 +165,10 @@ const COMMANDS: Record<string, (args?: string[]) => string[]> = {
         'user is not in the sudoers file. This incident will be reported.'
     ],
 
-    rm: () => ['Permission denied.'],
+    rm: () => ['Not in the middle of mango season.'],
 
-    vi: () => ['vim/vi not found. Try "nano" (just kidding, standard input only)'],
-    vim: () => ['vim/vi not found. Try "nano" (just kidding, standard input only)'],
+    vi: () => ['You would never get out. Try "open vivago" instead.'],
+    vim: () => ['You would never get out. Try "open vivago" instead.'],
     nano: () => ['nano not installed.'],
 
     cd: (args) => {
@@ -185,13 +186,18 @@ const COMMANDS: Record<string, (args?: string[]) => string[]> = {
 
     open: (args) => {
         const target = args?.[0]
-        if (!target) return ['Usage: open [file]']
+        if (!target) return ['Usage: open [name]']
         if (target === 'cv.pdf' || target === 'cv') return COMMANDS.cv!()
+        const study = featured.find(f => f.slug === target.toLowerCase().replace(/\.md$/, ''))
+        if (study) {
+            navigateTo(`/projects/${study.slug}`)
+            return [`Opening ${study.name}…`]
+        }
         if (target in FILES) return [`open: ${target}: try "cat ${target}"`]
         return [`open: ${target}: No such file or directory`]
     },
 
-    exit: () => ['Login session closed. (Re-open tab to reset)']
+    exit: () => ['There is no exit. There is "contact", though.']
 }
 
 const MOTD = [
@@ -262,13 +268,26 @@ export function useTerminal() {
         }
     }
 
-    /** Tab completion for command names and file arguments */
-    function complete() {
+    let lastListed = ''
+
+    /**
+     * Tab completion for command names and arguments.
+     * Returns false when there is nothing to do, so Tab can move focus as usual.
+     */
+    function complete(): boolean {
         const raw = input.value
+        if (!raw.trim() || raw === lastListed) {
+            return false
+        }
         const parts = raw.split(/\s+/)
         const isFirst = parts.length <= 1
         const partial = parts[parts.length - 1] ?? ''
-        const pool = isFirst ? Object.keys(COMMANDS).concat('clear') : Object.keys(FILES)
+        let pool = Object.keys(FILES)
+        if (isFirst) {
+            pool = Object.keys(COMMANDS).concat('clear')
+        } else if (parts[0] === 'open') {
+            pool = featured.map(f => f.slug).concat('cv.pdf')
+        }
         const matches = pool.filter(c => c.startsWith(partial)).sort()
 
         if (matches.length === 1) {
@@ -286,8 +305,11 @@ export function useTerminal() {
             } else {
                 history.value.push({ type: 'input', text: `$ ${raw}` })
                 history.value.push({ type: 'output', text: matches.join('  ') })
+                lastListed = raw
+                return true
             }
         }
+        return input.value !== raw
     }
 
     return {

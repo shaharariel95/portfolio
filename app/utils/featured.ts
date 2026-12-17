@@ -1,7 +1,7 @@
 /**
  * Featured work — case studies.
- * Employer products (Tomax): only public information (product page / store listings) plus my own role.
- * No screenshots, customer data, numbers, internal system names or launch timelines.
+ * Employer products (Tomax): only public information (tomax.io / store listings) plus my own role.
+ * Numbers and screenshots only if already published there. No customer data, internal names or launch timelines.
  */
 
 export interface CaseStudy {
@@ -15,8 +15,9 @@ export interface CaseStudy {
     video?: { src: string; poster: string; caption: string }
     /** Card picture; cards without one show a small terminal panel of the flow instead */
     thumb?: string
-    /** Screenshots (own products only — never employer screens) */
+    /** Screenshots (own products, or ones the employer already published) */
     images?: { src: string; width: number; height: number; alt: string; caption: string }[]
+    imagesNote?: string
     problemTitle?: string
     problem?: string[]
     /** Short label on cards, e.g. "Tomax" or "Own product" */
@@ -90,6 +91,7 @@ export const featured: CaseStudy[] = [
                 caption: 'The cold-room map: drag pallets from the list into fridge slots; every tablet sees it live.'
             }
         ],
+        imagesNote: 'Grower names in these screenshots are made up.',
         problemTitle: 'Why it started on Google Sheets',
         problem: [
             'The warehouse already ran on spreadsheets, and a new system had to earn its place mid-season without breaking that.',
@@ -131,6 +133,24 @@ export const featured: CaseStudy[] = [
             { label: 'App Store ↗', url: 'https://apps.apple.com/il/app/tomax-vix/id1622031042' },
             { label: 'Google Play ↗', url: 'https://play.google.com/store/apps/details?id=com.tomax.mobile' }
         ],
+        images: [
+            {
+                src: '/media/vix-scan.webp', width: 750, height: 1334,
+                alt: 'Tomax Vix camera screen: a green notebook on a desk, with its edges detected and highlighted',
+                caption: 'Scanning: the app finds the edges of the page.'
+            },
+            {
+                src: '/media/vix-pages.webp', width: 750, height: 1334,
+                alt: 'Tomax Vix screen for question 1: two scanned pages of handwritten maths, a button to add another page, and an Upload scans button',
+                caption: 'Reviewing the pages for a question before uploading.'
+            },
+            {
+                src: '/media/vix-second-camera.webp', width: 750, height: 1334,
+                alt: 'Tomax Vix second-camera instructions: a diagram of a phone filming a student at a desk from the side, above a checklist covering Wi-Fi, flight mode and charging',
+                caption: 'Setting the phone up as a second camera.'
+            }
+        ],
+        imagesNote: 'Screenshots from the public App Store listing.',
         badge: 'Tomax',
         flowTitle: 'What it\'s used for',
         flowStyle: 'grid',
@@ -146,7 +166,8 @@ export const featured: CaseStudy[] = [
             'Keeping the app in step with the desktop exam platform it extends.'
         ],
         outcome: [
-            'Live on the App Store and Google Play, used by candidates during real exams.'
+            'Live on the App Store and Google Play, used by candidates during real exams.',
+            '10,000+ downloads on Google Play alone.'
         ],
         stack: ['React Native', 'iOS', 'Android', 'App Store Connect', 'Google Play Console'],
         note: 'Closed-source product. Details here come from its public store listings; internals are confidential.'
