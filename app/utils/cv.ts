@@ -50,7 +50,9 @@ export const cvData: CVData = {
                     ]
                 }
             ],
-            bullets: []
+            bullets: [
+                'Day to day on the core platform team: PR reviews, third-party integrations, and production bug fixes across the Vue/Electron/PHP codebase — the products above are mine to own, the platform is ours to keep running.'
+            ]
         },
         {
             company: 'Uniper-Care – Connected Living Platform',

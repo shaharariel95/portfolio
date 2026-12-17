@@ -5,7 +5,8 @@
         <header class="page-header">
             <h1 class="page-title">Experience</h1>
             <p class="page-lead">
-                I've worked on production systems since 2023, most of that time at Tomax. The <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a> has the same history on paper.
+                I've been building production software since 2023, most of that time at Tomax. Before that I worked
+                in technical support at Percepto Robotics. The <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a> has the same history on paper.
             </p>
         </header>
 
@@ -177,7 +178,7 @@ const earlier = cvData.experience.filter(j => j.earlier)
 
 .earlier strong {
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: 700;
 }
 
 

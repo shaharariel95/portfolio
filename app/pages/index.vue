@@ -13,8 +13,13 @@
                     institutions in 20+ countries</a>. The third runs a mango warehouse. Most days I work in Vue, PHP,
                 React Native, Node.js and AWS.
             </p>
+            <p>
+                The rest of my week is the unglamorous part of a shared codebase: reviewing pull requests, wiring
+                integrations, and closing tickets and bugs on the exam platform.
+            </p>
             <div class="actions">
-                <a href="/cv.pdf" download="Shahar Ariel - CV.pdf" class="btn btn-primary">Download CV</a>
+                <NuxtLink to="/projects" class="btn btn-primary">See what I shipped</NuxtLink>
+                <a href="/cv.pdf" download="Shahar Ariel - CV.pdf" class="btn">Download CV</a>
                 <a :href="`mailto:${cvData.contact.email}`" class="btn">Email me</a>
                 <a :href="`https://linkedin.com/in/${cvData.contact.linkedin}`" target="_blank" rel="noopener"
                     class="btn">LinkedIn</a>
@@ -96,7 +101,7 @@
                 <p>
                     For our degree project, three of us built an app that teaches children Israeli Sign Language
                     through a webcam. We collected more than 50,000 images to train it, then tested it with 62
-                    people. It got a 95.
+                    people. It got a 95 out of 100 — the top project in the class.
                 </p>
                 <p class="links">
                     <NuxtLink to="/projects/signmyname">How SignMyName reads a hand</NuxtLink>

@@ -2,6 +2,8 @@
 
 > Full stack and mobile developer at Tomax, based in Northern Israel. Working on production systems since 2023. Sole developer of VivaGo, Tomax's AI oral-defense product, and Tomax's only mobile developer. B.Sc. in Software Engineering, Shenkar College.
 
+Also works as part of the core platform team at Tomax: code reviews, integrations, and production support.
+
 Works mostly with Vue, PHP, React Native, Node.js, MySQL and AWS. Has also shipped with Electron, Angular, MongoDB, Firestore, Google Cloud, Python and TensorFlow, and has put LLMs and speech-to-text into production. Speaks Hebrew (native) and English (fluent).
 
 Tomax's platform delivers 500K+ exams a year for 150+ institutions in 20+ countries (source: https://www.tomax.io/about). These are company figures, not personal ones.
