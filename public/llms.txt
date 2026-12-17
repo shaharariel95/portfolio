@@ -1,0 +1,20 @@
+# Shahar Ariel
+
+> Full stack and mobile developer at Tomax, based in Northern Israel. Working on production systems since 2023. Sole developer of VivaGo, Tomax's AI oral-defense product, and Tomax's only mobile developer. B.Sc. in Software Engineering, Shenkar College.
+
+Works mostly with Vue, PHP, React Native, Node.js, MySQL and AWS. Has also shipped with Electron, Angular, MongoDB, Firestore, Google Cloud, Python and TensorFlow, and has put LLMs and speech-to-text into production. Speaks Hebrew (native) and English (fluent).
+
+Tomax's platform delivers 500K+ exams a year for 150+ institutions in 20+ countries (source: https://www.tomax.io/about). These are company figures, not personal ones.
+
+## Projects
+
+- [VivaGo](https://shaharariel.dev/projects/vivago/): AI-powered oral defense for Tomax. Students defend submitted work in short video answers, and instructors get a scored, transcribed report. Sole developer, from internal proof of concept to commercial product.
+- [TsuberMango](https://shaharariel.dev/projects/tsubermango/): The system a mango sorting warehouse runs its season on, from pallet weighing to shipping certificates, in Hebrew, on tablets. Own product, designed, built and run end to end. Open source.
+- [Tomax Vix](https://shaharariel.dev/projects/tomax-vix/): Tomax's iOS and Android exam companion app, used to scan handwritten work and as a second camera. 10,000+ downloads on Google Play. Sole mobile developer.
+- [SignMyName](https://shaharariel.dev/projects/signmyname/): Desktop app that teaches children Israeli Sign Language through a webcam. B.Sc. final project in a team of three, as lead developer of the application. Grade 95.
+
+## About
+
+- [Experience](https://shaharariel.dev/experience/): Full work history and education
+- [CV (PDF)](https://shaharariel.dev/cv.pdf)
+- [Contact](https://shaharariel.dev/contact/): Email, LinkedIn and GitHub

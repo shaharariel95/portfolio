@@ -92,10 +92,7 @@ if (!study) {
     throw createError({ statusCode: 404, statusMessage: 'No such file or directory', fatal: true })
 }
 
-useHead({
-    title: `${study.name} — ${cvData.name}`,
-    meta: [{ name: 'description', content: study.tagline }]
-})
+usePageSeo(`${study.name} — ${cvData.name}`, study.tagline)
 </script>
 
 <style scoped>

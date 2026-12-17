@@ -34,9 +34,10 @@
 <script setup lang="ts">
 import { cvData } from '~/utils/cv'
 
-useHead({
-    title: `Contact — ${cvData.name}`
-})
+usePageSeo(
+    `Contact — ${cvData.name}`,
+    `Email, LinkedIn, GitHub and CV for ${cvData.name}, a full stack and mobile developer in ${cvData.location}.`
+)
 </script>
 
 <style scoped>

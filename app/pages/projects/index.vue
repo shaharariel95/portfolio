@@ -20,9 +20,10 @@
 import { cvData } from '~/utils/cv'
 import { featured } from '~/utils/featured'
 
-useHead({
-    title: `Projects — ${cvData.name}`
-})
+usePageSeo(
+    `Projects — ${cvData.name}`,
+    'VivaGo and Tomax Vix for Tomax, TsuberMango for a mango sorting warehouse, and SignMyName, a degree project that teaches sign language.'
+)
 </script>
 
 <style scoped>

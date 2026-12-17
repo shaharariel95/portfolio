@@ -4,8 +4,8 @@
             <p class="cmd" aria-hidden="true"><span class="prompt">$</span> whoami</p>
             <h1 class="name">{{ cvData.name }}</h1>
             <p class="lead">
-                I'm a full stack and mobile developer at Tomax, in {{ cvData.location }}. I usually get a product when
-                it's still a rough proof of concept, and I'm still there when real people depend on it.
+                I'm a full stack and mobile developer from {{ cvData.location }}, working at Tomax. I usually get a
+                product when it's still a rough proof of concept, and I'm still there when real people depend on it.
             </p>
             <p>
                 Right now that's three products. Two belong to Tomax, whose platform delivers
@@ -134,8 +134,31 @@
 import { cvData } from '~/utils/cv'
 import { featured } from '~/utils/featured'
 
+usePageSeo(
+    `${cvData.name} — ${cvData.role}`,
+    `Full stack and mobile developer from ${cvData.location}, working at Tomax. Sole developer of VivaGo, an AI oral-defense product, and Tomax's only mobile developer.`
+)
+
 useHead({
-    title: `${cvData.name} — ${cvData.role}`
+    script: [{
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: cvData.name,
+            jobTitle: cvData.role,
+            url: `${cvData.contact.website}/`,
+            email: `mailto:${cvData.contact.email}`,
+            homeLocation: { '@type': 'Place', name: cvData.location },
+            worksFor: { '@type': 'Organization', name: 'Tomax', url: 'https://www.tomax.io' },
+            alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shenkar College' },
+            knowsLanguage: ['he', 'en'],
+            sameAs: [
+                `https://github.com/${cvData.contact.github}`,
+                `https://linkedin.com/in/${cvData.contact.linkedin}`
+            ]
+        })
+    }]
 })
 
 const vivago = featured.find(f => f.slug === 'vivago')!

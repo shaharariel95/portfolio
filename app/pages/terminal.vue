@@ -18,9 +18,10 @@
 <script setup lang="ts">
 import { cvData } from '~/utils/cv'
 
-useHead({
-    title: `Terminal — ${cvData.name}`
-})
+usePageSeo(
+    `Terminal — ${cvData.name}`,
+    `Browse ${cvData.name}'s projects, experience and contact details by typing commands.`
+)
 </script>
 
 <style scoped>

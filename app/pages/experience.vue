@@ -63,9 +63,10 @@
 <script setup lang="ts">
 import { cvData } from '~/utils/cv'
 
-useHead({
-    title: `Experience — ${cvData.name}`
-})
+usePageSeo(
+    `Experience — ${cvData.name}`,
+    `${cvData.name}'s work history: Tomax, Uniper-Care and Percepto Robotics, and a B.Sc. in Software Engineering from Shenkar.`
+)
 
 const jobs = cvData.experience.filter(j => !j.earlier)
 const earlier = cvData.experience.filter(j => j.earlier)
