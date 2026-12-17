@@ -84,4 +84,15 @@ usePageSeo(
 .location {
     color: var(--text-secondary);
 }
+
+@media (max-width: 640px) {
+    .elsewhere li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .elsewhere li + li {
+        margin-top: var(--space-sm);
+    }
+}
 </style>
